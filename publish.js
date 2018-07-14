@@ -45,7 +45,7 @@ function mangleType(type) {
             return $1 + "[]";
         });
     } while (found);
-    type = type.replace(/(Object|Promise)\./g, '$1');
+    type = type.replace(/[^a-zA-Z0-9_\$](Object|Promise)\./g, '$1');
     return type;
 }
 
